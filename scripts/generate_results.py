@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Week-1/Week-2 figures and the Patlak bias/variance table."""
+"""Generate simulation/Patlak figures and the bias/variance table."""
 
 from __future__ import annotations
 
