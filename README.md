@@ -44,7 +44,7 @@ patlak-vs-nn/
 │   ├── dataset.py            # placeholder
 │   └── models.py             # placeholder
 ├── scripts/
-│   └── run_week1_week2.py    # regenerate plots and CSV
+│   └── generate_results.py   # regenerate plots and CSV
 ├── tests/
 ├── results/
 ├── requirements.txt
@@ -77,7 +77,7 @@ pip install -r requirements.txt
 
 ```bash
 pytest
-python scripts/run_week1_week2.py
+python scripts/generate_results.py
 jupyter notebook notebooks/
 ```
 
