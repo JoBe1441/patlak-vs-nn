@@ -11,7 +11,8 @@ Simulation and Patlak analysis of FDG time–activity curves (TACs): generate ir
 - Wu–Carson noise on frame values
 - Patlak graphical analysis (fine-grid \(\int C_p\), linear fit for \(t \ge t^*\))
 - Monte Carlo evaluation of Patlak bias and variance vs noise scale \(S_c\) and \(t^*\)
-- Unit tests and notebooks for the simulation and Patlak steps
+- Simulated training dataset (100,000 noisy TACs with known \(K_i\), 80/10/10 split)
+- Unit tests for all steps, notebooks for the simulation and Patlak steps
 
 ## Results
 
@@ -41,9 +42,10 @@ patlak-vs-nn/
 │   ├── frames.py
 │   ├── noise.py
 │   ├── patlak.py
-│   ├── dataset.py            # placeholder
+│   ├── dataset.py            # dataset simulation, split, normalization
 │   └── models.py             # placeholder
 ├── scripts/
+│   ├── generate_dataset.py   # write data/sim_100k.npz (not in Git)
 │   └── generate_results.py   # regenerate plots and CSV
 ├── tests/
 ├── results/
@@ -78,6 +80,7 @@ pip install -r requirements.txt
 ```bash
 pytest
 python scripts/generate_results.py
+python scripts/generate_dataset.py
 jupyter notebook notebooks/
 ```
 
