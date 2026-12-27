@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Mapping
 
 import numpy as np
 
@@ -77,18 +78,21 @@ def make_dataset(
     seed: int = 0,
     sc_levels: tuple[float, ...] = SC_LEVELS,
     dt: float = 0.01,
+    param_mean: np.ndarray = PARAM_MEAN,
+    input_params: Mapping[str, float] | None = None,
 ) -> dict[str, np.ndarray]:
     """Simulate n noisy TACs with known Ki and an 80/10/10 split.
 
     Returns X (n, 26) noisy frames, y true Ki, sc noise level per curve,
     params (K1, k2, k3) and the index arrays train, val and test.
+    ``param_mean`` and ``input_params`` allow deliberately shifted test data.
     """
     rng = np.random.default_rng(seed)
     starts, ends = frame_schedule()
     t = np.arange(0.0, ends[-1] + dt / 2.0, dt)
-    cp = feng_input(t)
+    cp = feng_input(t, input_params)
 
-    params = sample_params(rng, n)
+    params = sample_params(rng, n, mean=param_mean)
     clean = simulate_frames(params, t, cp, starts, ends)
     sc = rng.choice(np.asarray(sc_levels, dtype=float), size=n)
     X = add_noise(clean, starts, ends, sc=sc[:, None], rng=rng)
